@@ -2211,7 +2211,7 @@ export const REGISTRY_INDEX: Record<string, RegistryEntry> = {
 }
 
 export const REGISTRY_META: { generatedAt: string | null; sourceHash: string; count: number } = {
-  generatedAt: "6f2d080b09c4",
-  sourceHash: "6f2d080b09c4",
+  generatedAt: "f29afd906827",
+  sourceHash: "f29afd906827",
   count: 196,
 }
