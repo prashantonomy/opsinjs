@@ -53,8 +53,9 @@ surfaces, and a scheduled check reports pages past their `reviewed` date.
 
 ## Dependencies
 
-The versions in `apps/www/package.json` are exact pins, as AGENTS.md section 5 explains,
-so the maintainer bumps them by hand and Dependabot opens no version updates for npm.
+The versions in `apps/www/package.json` are exact pins, and a published package takes
+ranges in its `dependencies` and `peerDependencies`, as AGENTS.md section 5 explains. The
+maintainer bumps the pins by hand, and Dependabot opens no version updates for npm.
 Dependabot does two things here. It opens a security update when an advisory names a
 dependency, and it opens a weekly pull request for the GitHub Actions. Either one is merged
 only when the gates pass and the pin rules allow it. Vercel builds no preview for a
@@ -62,9 +63,14 @@ only when the gates pass and the pin rules allow it. Vercel builds no preview fo
 
 ## Releases
 
-Nothing is versioned or published to npm yet. The
-[changelog](https://opsinjs.pensievelabs.org/docs/changelog) records every change a user would
-notice.
+opsinjs publishes four packages to npm, `@opsinjs/react`, `@opsinjs/tokens`,
+`@opsinjs/color` and `opsinjs`, at one shared version on the 0.x line
+([ADR 0030](decisions/0030-opsinjs-ships-as-npm-packages.md)). The owner holds the npm
+organisation. Merging the Changesets pull request `chore(release): version packages`
+cuts a release, and GitHub Actions publishes it with provenance.
+[RELEASING.md](RELEASING.md) is the procedure. Each package's `CHANGELOG.md` records its
+releases, and the [changelog](https://opsinjs.pensievelabs.org/docs/changelog) records
+every change a user would notice.
 
 ## Changing this document
 
