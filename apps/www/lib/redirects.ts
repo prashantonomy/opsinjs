@@ -39,6 +39,18 @@ export const LEGACY_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
 ])
 
 /**
+ * A retired documentation URL whose content left the documentation, mapped to
+ * the site path that took it. The keys are relative to the docs base, like
+ * the keys of `RETIRED_PAGES`, and the values are paths from the site root,
+ * which `proxy.ts` uses as they are. The medicines app page moved to its
+ * showcase screen, which lives outside `/docs`, so routing it through
+ * `RETIRED_PAGES` put `/docs` in front of it and answered 404 (issue #20).
+ */
+export const RETIRED_TO_SITE: Readonly<Record<string, string>> = {
+  "/screens/diabetes-medicines-app": "/showcase/diabetes-medicines-app",
+}
+
+/**
  * Every documentation URL that stopped being a page when the site took the
  * clawscale shape (ADR 0026), and the page that absorbed it. `proxy.ts`
  * answers each with a permanent redirect, and the `.md` twin of each with a
@@ -267,7 +279,6 @@ export const RETIRED_PAGES: Readonly<Record<string, string>> = {
   "/screens": "/patterns",
   "/screens/consent-flow": "/patterns/consent-and-permissions",
   "/screens/daily-log-screen": "/patterns/daily-logging",
-  "/screens/diabetes-medicines-app": "/showcase/diabetes-medicines-app",
   "/screens/onboarding-screen": "/patterns/onboarding-and-first-run",
   "/screens/results-screen": "/patterns/result-disclosure",
   "/screens/trends-screen": "/patterns/trend-review",

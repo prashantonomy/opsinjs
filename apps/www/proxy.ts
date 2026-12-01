@@ -2,7 +2,11 @@
 // ~/pensievelabs/seo/MASTER.md before changing it, then run pnpm seo:check.
 import { NextResponse, type NextRequest } from "next/server"
 
-import { LEGACY_ROOT_SEGMENTS, RETIRED_PAGES } from "@/lib/redirects"
+import {
+  LEGACY_ROOT_SEGMENTS,
+  RETIRED_PAGES,
+  RETIRED_TO_SITE,
+} from "@/lib/redirects"
 import { docsMarkdownPath, routes } from "@/lib/routes"
 
 /**
@@ -176,6 +180,14 @@ export default function proxy(request: NextRequest) {
       const target = url.clone()
       target.pathname = TYPES_PAGE
       target.hash = page.slice(API_RELATIVE.length + 1)
+      return NextResponse.redirect(target, 308)
+    }
+    /* A page that left the documentation goes to its site path as it is,
+       and so does its `.md` twin, because the target has no twin. */
+    const offDocs = RETIRED_TO_SITE[page]
+    if (offDocs) {
+      const target = url.clone()
+      target.pathname = onThisSite(offDocs)
       return NextResponse.redirect(target, 308)
     }
     const destination = RETIRED_PAGES[page] ?? (rooted ? page : undefined)
