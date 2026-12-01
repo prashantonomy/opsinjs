@@ -222,6 +222,9 @@ function checkPage(p, url, html, headers = {}) {
 function checkMarkers(p) {
   let root = HERE;
   while (!existsSync(join(root, '.git')) && dirname(root) !== root) root = dirname(root);
+  // No .git means a hosted build from uploaded source (Firebase leaves .git out), where
+  // the repo root cannot be found. The markers are a source check that local runs cover.
+  if (!existsSync(join(root, '.git'))) return;
   for (const f of p.critical || []) {
     const file = join(root, f);
     if (!existsSync(file)) err('marker', f, 'listed as SEO-critical but missing');
