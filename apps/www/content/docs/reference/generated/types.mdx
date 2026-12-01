@@ -210,6 +210,7 @@ These are the site's own symbols. `lib/opsinjs.ts` is copied into a consumer's p
 | `registryRoutes` | const | `lib/routes.ts` | - |
 | `relativeLuminance` | function | `lib/color/wcag.ts` | WCAG 2.2 relative luminance, 0 for black and 1 for white. |
 | `RETIRED_PAGES` | const | `lib/redirects.ts` | Every documentation URL that stopped being a page when the site took the clawscale shape (ADR 0026), and the page that absorbed it. `proxy.ts` answers each with a permanent redirect, and the `.md` twin of each with a redirect to the twin of its target, so no bookmark, search result or agent cache lands on a 404. |
+| `RETIRED_TO_SITE` | const | `lib/redirects.ts` | A retired documentation URL whose content left the documentation, mapped to the site path that took it. The keys are relative to the docs base, like the keys of `RETIRED_PAGES`, and the values are paths from the site root, which `proxy.ts` uses as they are. The medicines app page moved to its showcase screen, which lives outside `/docs`, so routing it through `RETIRED_PAGES` put `/docs` in front of it and answered 404 (issue #20). |
 | `REVIEW_FLOOR_NOTICE` | const | `lib/status.ts` | THE REVIEW FLOOR, AS ONE STRING. |
 | [`Rgb`](#rgb) | interface | `lib/color/oklch.ts` | Red, green and blue, each 0 to 1, in whichever space the function says. |
 | [`Rgb255`](#rgb255) | type | `lib/color/apca.ts` | A colour as 0 to 255 sRGB integers, which is what APCA is defined over. |
