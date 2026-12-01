@@ -1095,9 +1095,8 @@ const OPENING_CIRCLE: CircleEntry[] = [
 
 /**
  * The words a patient can choose for somebody. Each value is the same words as
- * its label, because Select shows the value in its trigger until the list has
- * mounted (issue #19), and a value that reads as words reads correctly either
- * way.
+ * its label. Select maps a value to its label in the trigger, so this is a
+ * choice of data shape rather than a workaround.
  */
 const RELATIONSHIPS = ["Child", "Parent", "Spouse", "Sibling", "Other"].map(
   (word) => ({ value: word, label: word })

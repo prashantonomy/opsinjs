@@ -167,7 +167,7 @@ const UNFOLD =
  * Its entrance and exit are `UNFOLD`, set out above.
  */
 const POPUP =
-  "z-50 max-h-[var(--available-height)] w-[var(--anchor-width)] overflow-y-auto " +
+  "max-h-[var(--available-height)] w-[var(--anchor-width)] overflow-y-auto " +
   "rounded-opsin-md border border-edge bg-card p-opsin-1 " +
   "shadow-(--opsin-material-raised-shadow) [color:var(--foreground)] " +
   UNFOLD
@@ -333,7 +333,7 @@ export function Combobox({
         </ComboboxPrimitive.Trigger>
       </div>
       <ComboboxPrimitive.Portal>
-        <ComboboxPrimitive.Positioner sideOffset={6}>
+        <ComboboxPrimitive.Positioner className="z-50" sideOffset={6}>
           <ComboboxPrimitive.Popup data-slot="combobox-popup" className={POPUP}>
             <ComboboxPrimitive.Empty data-slot="combobox-empty" className={EMPTY}>
               {emptyMessage ? emptyMessage : "No matches."}

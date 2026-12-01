@@ -163,9 +163,14 @@ const UNFOLD =
  * growing past it. Consuming the material token rather than a raw shadow literal
  * keeps this file inside the colour contract.
  * Its entrance and exit are `UNFOLD`, set out above.
+ *
+ * The `z-50` layer sits on the positioner, not here, because the positioner is
+ * the element Base UI places on the page. On the popup it was a child's
+ * z-index under an unlayered parent, so a Sheet's own `z-50` layers painted
+ * over the list and took the press meant for an option (issue #17).
  */
 const POPUP =
-  "z-50 max-h-[var(--available-height)] min-w-[var(--anchor-width)] overflow-y-auto " +
+  "max-h-[var(--available-height)] min-w-[var(--anchor-width)] overflow-y-auto " +
   "rounded-opsin-md border border-edge bg-card p-opsin-1 " +
   "shadow-(--opsin-material-raised-shadow) [color:var(--foreground)] " +
   UNFOLD
@@ -309,6 +314,7 @@ export function Select({
 
   return (
     <SelectPrimitive.Root
+      items={options}
       value={value ? value : null}
       onValueChange={(next) => onValueChange(String(next))}
       disabled={disabled}
@@ -328,7 +334,7 @@ export function Select({
         </SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>
-        <SelectPrimitive.Positioner sideOffset={6} alignItemWithTrigger={false}>
+        <SelectPrimitive.Positioner className="z-50" sideOffset={6} alignItemWithTrigger={false}>
           <SelectPrimitive.Popup data-slot="select-popup" className={POPUP}>
             {options.map((option) => (
               <SelectPrimitive.Item
