@@ -90,9 +90,22 @@ const SIZE: Record<"sm" | "md", string> = {
  * `fullWidth` is set, and tailwind-merge keeps the later `flex`. It is
  * `relative` so the puck below is placed against it, and the named group
  * `group/track` so the segments and the puck can read `data-glide`.
+ *
+ * The segments wrap rather than push the page sideways. At 200% text on a
+ * 390px phone three segments need about 490px, more than the screen, so the
+ * track caps itself at its container's width and breaks onto a second row,
+ * where each segment grows to fill its row (issue #39). On one row a track
+ * sized to its content has no room to give, so the growth changes nothing
+ * there. The puck is placed from both axes of the chosen
+ * segment's box, so it follows a choice onto either row. The corner radius is
+ * half of one row's height rather than `rounded-full`: on one row the two
+ * draw the same capsule, and on two rows a full radius would curve in past
+ * the corner segments.
  */
 const TRACK =
-  "group/track relative inline-flex items-stretch gap-opsin-0-5 rounded-full border border-edge bg-muted p-opsin-0-5 align-middle"
+  "group/track relative inline-flex max-w-full flex-wrap items-stretch justify-center gap-opsin-0-5 " +
+  "rounded-[calc(var(--opsin-target-minimum,2.75rem)/2+var(--opsin-space-0-5,0.125rem)+1px)] " +
+  "border border-edge bg-muted p-opsin-0-5 align-middle"
 
 /**
  * One segment, spelled once.
@@ -126,7 +139,7 @@ const TRACK =
  * shrink a segment below the minimum hit area.
  */
 const SEGMENT =
-  "relative inline-flex select-none items-center justify-center whitespace-normal " +
+  "relative inline-flex grow select-none items-center justify-center whitespace-normal " +
   "rounded-full border border-transparent align-middle text-center " +
   "min-h-(--opsin-target-minimum,2.75rem) min-w-(--opsin-target-minimum,2.75rem) cursor-pointer [color:var(--foreground)] " +
   "transition-colors duration-(--opsin-duration-fast) ease-opsin-standard " +
