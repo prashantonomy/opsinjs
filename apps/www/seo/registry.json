@@ -26,7 +26,7 @@
     "legalName": "Edsol Edtech Private Limited",
     "url": "https://pensievelabs.org/",
     "logo": "https://pensievelabs.org/brand/logo-primary.svg",
-    "description": "Pensieve Labs is a technology company. It builds Pensieve, the operating system for the hospital, and Pensieve Humane, the patient's own health app.",
+    "description": "Pensieve Labs is a technology company building the full stack of human capability: the technologies that sustain it, protect it, and extend it.",
     "email": "info@pensievelabs.org",
     "founder": {
       "@type": "Person",
@@ -39,7 +39,8 @@
       "https://x.com/pensievelabshq",
       "https://www.instagram.com/pensievelabshq/",
       "https://www.youtube.com/@pensievelabshq",
-      "https://www.reddit.com/user/pensievelabshq/"
+      "https://www.reddit.com/user/pensievelabshq/",
+      "https://www.wikidata.org/wiki/Q142127110"
     ]
   },
   "brands": {
@@ -62,14 +63,15 @@
       ],
       "aliases": [
         { "host": "www.pensievelabs.org", "to": "https://pensievelabs.org/" },
-        { "host": "docs.pensievelabs.org", "to": "https://pensievelabs.org/docs" }
+        { "host": "docs.pensievelabs.org", "to": "https://pensievelabs.org/docs" },
+        { "host": "pensievelabs.vercel.app", "to": "https://pensievelabs.org/" }
       ],
       "critical": ["seo/registry.json", "components/JsonLd.tsx", "app/layout.tsx", "lib/seo.ts", "app/robots.ts", "app/sitemap.xml/route.ts", "des-penui/templates/pages/_chrome.tsx", "content/properties.ts", "next.config.ts", "app/docs/_lib/site.ts", "app/docs/_lib/seo.ts"],
       "frontDoors": {
         "/blog": "blog", "/pensieve-learn": "learn", "/store": "store", "/orion": "orion",
         "/customer-support": "scaffold", "/customer-success": "scaffold", "/pensievology": "pensievology", "/trust": "trust"
       },
-      "noindex": ["/search", "/careers/apply", "/impact", "/tribute", "/maintenance", "/hospital-live", "/docs/show"],
+      "noindex": ["/search", "/careers/apply", "/tribute", "/maintenance", "/hospital-live", "/docs/show"],
       "canonicalElsewhere": [{ "pathPrefix": "/legal/", "host": "trust.pensievelabs.org", "except": ["/legal/candidate-privacy"] }],
       "build": "next", "buildDir": ".next/server/app"
     },
@@ -121,12 +123,12 @@
     },
     {
       "id": "expansecourses", "repo": "expansecourses", "seoDir": "apps/web/seo", "status": "live", "relation": "company",
-      "name": "Expanse Courses", "alternateName": ["Pensieve Expanse Courses"],
+      "name": "Expanse Starsacademy", "alternateName": ["Pensieve Expanse Starsacademy"],
       "origin": "https://expansecourses.pensievelabs.org", "basePath": "",
-      "keywords": ["expanse courses", "pensieve expanse courses"],
+      "keywords": ["expanse starsacademy", "pensieve expanse starsacademy"],
       "noindex": ["/login", "/welcome", "/dashboard", "/account"],
       "aliases": [{ "host": "web--expansecourses-ea1a4.asia-southeast1.hosted.app", "to": "https://expansecourses.pensievelabs.org/" }],
-      "critical": ["apps/web/seo/registry.json", "apps/web/lib/site.ts", "apps/web/lib/seo/jsonld.ts", "apps/web/lib/seo/metadata.ts", "apps/web/app/layout.tsx", "apps/web/app/robots.ts", "apps/web/app/sitemap.ts", "apps/web/next.config.ts", "apps/web/apphosting.yaml", "apps/web/components/seo/json-ld.tsx", "apps/web/components/site/site-footer.tsx", "apps/web/app/learn/[slug]/[module]/[lesson]/page.tsx", "apps/web/app/(site)/page.tsx", "apps/web/app/(site)/about/page.tsx", "apps/web/app/(site)/courses/page.tsx", "apps/web/app/(site)/courses/[course]/page.tsx", "apps/web/app/(site)/courses/[course]/paths/page.tsx", "apps/web/app/(site)/courses/[course]/paths/[pathway]/page.tsx", "apps/web/app/(site)/search/page.tsx", "apps/web/app/(site)/privacy/page.tsx", "apps/web/app/(site)/terms/page.tsx", "apps/web/app/(site)/login/page.tsx", "apps/web/app/(site)/welcome/page.tsx", "apps/web/app/(site)/dashboard/page.tsx", "apps/web/app/(site)/account/page.tsx"],
+      "critical": ["apps/web/seo/registry.json", "apps/web/lib/site.ts", "apps/web/lib/seo/jsonld.ts", "apps/web/lib/seo/metadata.ts", "apps/web/app/layout.tsx", "apps/web/app/robots.ts", "apps/web/app/sitemap.ts", "apps/web/next.config.ts", "apps/web/apphosting.yaml", "apps/web/components/seo/json-ld.tsx", "apps/web/components/site/site-footer.tsx", "apps/web/app/learn/[slug]/[module]/[lesson]/page.tsx", "apps/web/app/(home)/page.tsx", "apps/web/components/home/home.tsx", "apps/web/app/(site)/about/page.tsx", "apps/web/app/(site)/courses/page.tsx", "apps/web/app/(site)/courses/[course]/page.tsx", "apps/web/app/(site)/courses/[course]/paths/page.tsx", "apps/web/app/(site)/courses/[course]/paths/[pathway]/page.tsx", "apps/web/app/(site)/search/page.tsx", "apps/web/app/(site)/privacy/page.tsx", "apps/web/app/(site)/terms/page.tsx", "apps/web/app/(site)/login/page.tsx", "apps/web/app/(site)/welcome/page.tsx", "apps/web/app/(site)/dashboard/page.tsx", "apps/web/app/(site)/account/page.tsx"],
       "build": "next", "buildDir": "apps/web/.next/server/app"
     },
     {
@@ -171,7 +173,7 @@
       "origin": "https://orion.pensievelabs.org", "basePath": "",
       "keywords": ["pensieve orion", "orion"],
       "noindex": ["/tower", "/lab"],
-      "critical": ["seo/registry.json", "src/content/seo.ts", "src/content/site.ts", "src/app/layout.tsx", "src/app/page.tsx", "src/app/robots.ts", "src/app/sitemap.ts", "src/app/tower/page.tsx", "src/app/lab/page.tsx", "src/site/closing/Closing.tsx", "public/_headers", "wrangler.jsonc"],
+      "critical": ["seo/registry.json", "src/content/seo.ts", "src/content/site.ts", "src/app/layout.tsx", "src/app/page.tsx", "src/app/robots.ts", "src/app/sitemap.ts", "src/app/tower/page.tsx", "src/app/lab/page.tsx", "src/site/closing/Closing.tsx"],
       "note": "A Pensieve Labs subsidiary that is not yet a legal entity: Organization with parentOrganization, no legalName, copyright held by Pensieve Labs.",
       "build": "next", "buildDir": "out"
     },
