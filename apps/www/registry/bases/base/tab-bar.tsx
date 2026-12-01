@@ -81,6 +81,12 @@ interface TabBarItem {
  * The nav row. A flex row that spreads the destinations, with the safe-area
  * inset added to a base bottom padding so the bar clears the home indicator
  * on a notched phone and still keeps a base gap where the inset is zero.
+ *
+ * The list inside it wraps. Each destination is `flex-1 basis-0`, so while
+ * they fit they share the row in equal widths, and the row breaks only when a
+ * destination would shrink below its own label or the 44pt target floor. At
+ * 200% text on a 390px phone four destinations need about 480px, so the bar
+ * takes a second row rather than scrolling the page sideways (issue #16).
  */
 const NAV =
   "flex items-stretch justify-around gap-opsin-1 px-opsin-2 pt-opsin-1 " +
@@ -251,7 +257,7 @@ export function TabBar({ items, value, onValueChange, label, className }: TabBar
   return (
     <Surface rung="overlay" className={className}>
       <nav data-slot="tab-bar" aria-label={label} className={NAV}>
-        <ul role="list" className="m-0 flex w-full list-none items-stretch gap-opsin-1 p-0">
+        <ul role="list" className="m-0 flex w-full list-none flex-wrap items-stretch gap-opsin-1 p-0">
           {items.map((item) => {
             const current = item.key === value
             const inner = (
