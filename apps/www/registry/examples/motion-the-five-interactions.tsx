@@ -19,12 +19,14 @@
 import { Toast as ToastPrimitive } from "@base-ui/react/toast"
 import { useState, type ReactNode } from "react"
 
-import { Button } from "@/registry/base-lyra/ui/button"
-import { Checkbox } from "@/registry/base-lyra/ui/checkbox"
-import { Menu } from "@/registry/base-lyra/ui/menu"
-import { SegmentedControl } from "@/registry/base-lyra/ui/segmented-control"
-import { Switch } from "@/registry/base-lyra/ui/switch"
-import { Toast } from "@/registry/base-lyra/ui/toast"
+import {
+  Button,
+  Checkbox,
+  Menu,
+  SegmentedControl,
+  Switch,
+  Toast,
+} from "@opsinjs/react"
 
 /** One labelled row: the motion's name, what to do, and the component. */
 function Row({ name, hint, children }: { name: string; hint: string; children: ReactNode }) {
