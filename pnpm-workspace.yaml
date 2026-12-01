@@ -11,3 +11,15 @@ allowBuilds:
   esbuild: true
   sharp: false
   unrs-resolver: false
+
+# Security overrides. Each one lifts a transitive dependency to the first
+# patched release inside the major its parent already asks for, so no parent
+# sees a new major. Drop an entry once its parent ships the fix itself.
+# Most come in through shadcn (dotenvx, the MCP SDK) and the ESLint tree.
+overrides:
+  cross-spawn@^7: ^7.1.0
+  body-parser@^2: ^2.4.0
+  brace-expansion@^1: ^1.1.21
+  source-map-js@^1: ^1.2.2
+  fast-uri@^3: ^3.1.9
+  ip-address@^10: ^10.7.4
