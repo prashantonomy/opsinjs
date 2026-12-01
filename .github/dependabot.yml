@@ -1,52 +1,12 @@
-# Dependabot keeps the pnpm workspace and the GitHub Actions current. It reads
-# pnpm-lock.yaml at the repository root, so one "/" entry covers the workspace.
+# Dependabot keeps the GitHub Actions current and nothing else.
 #
-# The ignore rules hold the pins AGENTS.md section 4 and section 5 explain.
-# Dependabot honours them for security updates too, so a security alert on an
-# ignored package is handled by hand.
+# The pnpm workspace takes no version updates. Every version in
+# apps/www/package.json is pinned to a build that ran green, and AGENTS.md
+# section 5 says pins move by hand, so a weekly bump would fight that policy.
+# Security alerts and security updates for npm stay on: they are enabled in the
+# repository settings and need no entry in this file.
 version: 2
 updates:
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "07:00"
-      timezone: "Europe/London"
-    open-pull-requests-limit: 10
-    labels:
-      - "dependencies"
-    # Titles become squash commits on main, so they carry the commit type:
-    # "chore(deps): Bump zod from 4.6.5 to 4.6.6". Dependabot capitalises the
-    # verb, so the maintainer lowercases it when squash merging.
-    commit-message:
-      prefix: "chore"
-      include: "scope"
-    ignore:
-      # Pinned at 5.9.3. The 7.x line is the native port, not a drop-in upgrade.
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      # The types follow the Node 24 runtime that engines.node requires.
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
-      # fumadocs-ui is installed as the alias npm:@fumadocs/base-ui and peers
-      # fumadocs-core at an exact version, so the two are bumped together by hand.
-      - dependency-name: "fumadocs-core"
-      # Major 15 is the intended line.
-      - dependency-name: "fumadocs-mdx"
-        update-types: ["version-update:semver-major"]
-      # An ESLint major lands by hand, together with eslint-config-next.
-      - dependency-name: "eslint"
-        update-types: ["version-update:semver-major"]
-    groups:
-      # Minor and patch bumps share one pull request to keep review volume down.
-      # Each major gets its own pull request and its own read.
-      npm-minor-and-patch:
-        applies-to: version-updates
-        update-types:
-          - "minor"
-          - "patch"
-
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

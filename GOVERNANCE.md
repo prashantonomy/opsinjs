@@ -53,9 +53,12 @@ surfaces, and a scheduled check reports pages past their `reviewed` date.
 
 ## Dependencies
 
-Dependabot opens pull requests every week. The versions in `apps/www/package.json` are
-exact pins, as AGENTS.md section 5 explains, so a bump is merged only when the gates pass
-and the pin rules allow it.
+The versions in `apps/www/package.json` are exact pins, as AGENTS.md section 5 explains,
+so the maintainer bumps them by hand and Dependabot opens no version updates for npm.
+Dependabot does two things here. It opens a security update when an advisory names a
+dependency, and it opens a weekly pull request for the GitHub Actions. Either one is merged
+only when the gates pass and the pin rules allow it. Vercel builds no preview for a
+`dependabot/` branch (`apps/www/vercel.json`).
 
 ## Releases
 
