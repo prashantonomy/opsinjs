@@ -151,7 +151,7 @@ const UNFOLD =
  * Its entrance and exit are `UNFOLD`, set out above.
  */
 const POPUP =
-  "z-50 max-h-[var(--available-height)] min-w-[var(--anchor-width)] overflow-y-auto " +
+  "max-h-[var(--available-height)] min-w-[var(--anchor-width)] overflow-y-auto " +
   "rounded-opsin-md border border-edge bg-card p-opsin-1 " +
   "shadow-(--opsin-material-raised-shadow) [color:var(--foreground)] " +
   UNFOLD
@@ -278,7 +278,7 @@ export function Menu({ trigger, items, className }: MenuProps) {
     <MenuPrimitive.Root>
       <MenuPrimitive.Trigger data-slot="menu-trigger" render={trigger} />
       <MenuPrimitive.Portal>
-        <MenuPrimitive.Positioner side="bottom" align="start" sideOffset={6}>
+        <MenuPrimitive.Positioner className="z-50" side="bottom" align="start" sideOffset={6}>
           <MenuPrimitive.Popup data-slot="menu-popup" className={cn(POPUP, className)}>
             {items.map((item, index) => (
               <Fragment key={`${item.label}-${index}`}>

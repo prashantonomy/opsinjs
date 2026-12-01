@@ -475,12 +475,9 @@ const SLOT_OPTIONS = [
 /**
  * How long before a dose the person asked to be reminded. Their choice, not ours.
  *
- * The value and the label are the same words on purpose. Select applies its `label`
- * as the trigger's accessible name and leaves the trigger's visible text to Base
- * UI, which falls back to the raw value until the popup has been opened once, so an
- * id-shaped value reads as an id on first paint. Writing the words as the value is
- * the product's way round that; the finding itself belongs to Select and is
- * filed as issue #19 rather than patched here.
+ * The value and the label are the same words. Select maps a value to its label
+ * in the trigger, so an id-shaped value would read correctly too; the words are
+ * kept as the value because they are what the person chose.
  */
 const LEAD_OPTIONS = [
   { value: "At the time", label: "At the time" },
@@ -1688,14 +1685,9 @@ export default function DiabetesMedicinesApp() {
           )
         }}
       >
-        {/* A radio group rather than a select, for two reasons and the second one
-            is a defect. Four medicines on a phone are four large targets a thumb
-            can reach without opening anything, which is what this audience needs.
-            And a select cannot be used here at all: its popup and the sheet's own
-            surface both sit at the same stacking level, the sheet comes later in
-            the document, so the sheet paints over the open list and a press lands
-            on the sheet instead of on an option. Issue #17 records that; this
-            is the composition that works around it. */}
+        {/* A radio group rather than a select. Four medicines on a phone are
+            four large targets a thumb can reach without opening anything, which
+            is what this audience needs. */}
         <RadioGroup
           label="Which medicine?"
           value={

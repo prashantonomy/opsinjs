@@ -138,7 +138,7 @@ const UNFOLD =
  * Its entrance and exit are `UNFOLD`, set out above.
  */
 const POPUP =
-  "z-50 max-w-[min(var(--opsin-measure-tight,45ch),calc(100vw-var(--opsin-space-8,2rem)))] " +
+  "max-w-[min(var(--opsin-measure-tight,45ch),calc(100vw-var(--opsin-space-8,2rem)))] " +
   "rounded-opsin-md border border-edge bg-card p-opsin-4 " +
   "shadow-(--opsin-material-raised-shadow) [color:var(--foreground)] " +
   "text-opsin-body " +
@@ -269,7 +269,7 @@ export function Popover({
         {trigger}
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Positioner side={side} sideOffset={8}>
+        <PopoverPrimitive.Positioner className="z-50" side={side} sideOffset={8}>
           <PopoverPrimitive.Popup
             data-slot="popover-popup"
             aria-labelledby={hasTitle ? titleId : undefined}

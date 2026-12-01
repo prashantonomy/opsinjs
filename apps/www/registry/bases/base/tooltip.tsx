@@ -123,7 +123,7 @@ const UNFOLD =
  * frames, because a label that arrives with no cue at all is easy to miss.
  */
 const POPUP =
-  "z-50 max-w-[var(--opsin-measure-tight,45ch)] rounded-opsin-md border border-edge bg-card " +
+  "max-w-[var(--opsin-measure-tight,45ch)] rounded-opsin-md border border-edge bg-card " +
   "px-opsin-2 py-opsin-1 text-opsin-footnote [color:var(--foreground)] " +
   "shadow-(--opsin-material-raised-shadow) " +
   UNFOLD
@@ -219,7 +219,7 @@ export function Tooltip({ content, children, side = "top", delay = 600, classNam
       <TooltipPrimitive.Root>
         <TooltipPrimitive.Trigger data-slot="tooltip-trigger" delay={delay} render={children} />
         <TooltipPrimitive.Portal>
-          <TooltipPrimitive.Positioner side={side} sideOffset={6}>
+          <TooltipPrimitive.Positioner className="z-50" side={side} sideOffset={6}>
             <TooltipPrimitive.Popup data-slot="tooltip-popup" className={cn(POPUP, className)}>
               {content}
               <TooltipPrimitive.Arrow data-slot="tooltip-arrow" className={ARROW} />
