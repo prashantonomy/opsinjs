@@ -43,14 +43,27 @@ the owner holds the npm organisation, so the one-time setup below is the owner's
    | Repository | `opsinjs` |
    | Workflow filename | `release.yml` |
    | Environment | leave empty |
+   | Allowed actions | **Allow npm publish** only, not **Allow npm dist-tag** |
 
-   Do this for `@opsinjs/react`, `@opsinjs/tokens`, `@opsinjs/color` and `opsinjs`.
+   Do this for `@opsinjs/react`, `@opsinjs/tokens`, `@opsinjs/color` and `opsinjs`. The
+   unscoped `opsinjs` is not listed under the organisation, so open it from
+   <https://www.npmjs.com/package/opsinjs>. `changeset publish` publishes directly, so
+   **Allow npm publish** is required; nothing here moves a dist-tag on its own.
    Trusted publishing works through the workflow's OIDC token, so `release.yml` must keep
-   `id-token: write` in its permissions.
+   `id-token: write` in its permissions. A new connection reads "Pending validation" until
+   the workflow publishes through it, and npm gives a date by which that has to happen.
 5. **Close the token route.** Once every package has its trusted publisher, set each
    package's **Publishing access** to require two-factor authentication and disallow
    tokens. From then on no npm token can publish, and a person can publish only with a
    second factor, which the routine below never asks for.
+6. **Let the workflow run.** Under the repository's **Settings**, **Actions**,
+   **General**, two settings belong to this workflow. The allowed actions list holds
+   `changesets/action` at the exact commit `release.yml` pins, beside the GitHub-owned
+   actions and `pnpm/action-setup`; without it the run ends in `startup_failure`. Bumping
+   that pin in `release.yml` means changing the entry here in the same change.
+   **Allow GitHub Actions to create and approve pull requests** is on, so the workflow
+   can open the release pull request. Main needs no approving review, so the approve
+   half grants nothing.
 
 ## The routine
 
@@ -63,6 +76,9 @@ the owner holds the npm organisation, so the one-time setup below is the owner's
    updates one pull request titled `chore(release): version packages`, the repository's
    form of Changesets' "Version Packages" pull request. It raises the shared version and
    writes each package's `CHANGELOG.md`, and it updates itself as more changesets land.
+   The workflow token opens it, and GitHub starts no workflow for an event that token
+   causes, so `Verify` and `Title` never run on it by themselves. Close it and reopen
+   it (`gh pr close <n> && gh pr reopen <n>`) to start them before merging.
 3. **Merging that pull request publishes.** With no changesets left, the same workflow
    runs `pnpm release` on `main`: it builds the four packages, runs the package checks
    and the smoke test, publishes every version not yet on npm with provenance, tags it
