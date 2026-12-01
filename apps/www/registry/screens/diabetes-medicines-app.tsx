@@ -803,7 +803,10 @@ export default function DiabetesMedicinesApp() {
             </div>
           </header>
 
-          <main
+          {/* A section, not a main: the /view route already wraps every screen
+              in its one main, and a main may not sit inside another. Named by
+              its heading, it is still a region landmark. */}
+          <section
             ref={mainRef}
             tabIndex={-1}
             aria-labelledby="opsin-app-section"
@@ -1616,7 +1619,7 @@ export default function DiabetesMedicinesApp() {
                 </Card>
               </Stack>
             ) : null}
-          </main>
+          </section>
 
           {/* The boundary, in the same place on every section so it is findable
               rather than merely present. The emergency routing lives here because
